@@ -1,8 +1,5 @@
 import { Section, Table, Mail } from './prose';
 
-// Carried over from the previous site's policy (23 Sept 2026). Changed for the
-// new site: hosting and database now in the EU, cookieless visit statistics,
-// only a session-storage marker for the opening animation. Review before launch (README).
 export const UPDATED_EN = '19 December 2026';
 
 export default function PrivacyEn() {

@@ -15,6 +15,17 @@
 html {
   scroll-behavior: smooth;
 }
+html:has(.nidos-notice) {
+  --notice-space: 12rem;
+}
+html:has(.nidos-notice) body {
+  padding-bottom: var(--notice-space);
+}
+@media (min-width: 48rem) {
+  html:has(.nidos-notice) {
+    --notice-space: 8rem;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

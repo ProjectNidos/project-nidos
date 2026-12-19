@@ -202,3 +202,30 @@ test('the no-cookies notice speaks English on the English site', async ({ page }
   await expect(notice).toContainText('This site uses no cookies');
   await expect(notice.getByRole('link', { name: 'Privacy policy' })).toHaveAttribute('href', '/en/privacy');
 });
+
+test('the no-cookies notice never covers what a keyboard user tabs to', async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.goto('/');
+  const notice = (await page.getByRole('region', { name: 'Sīkdatnes' }).boundingBox())!;
+  const covered: string[] = [];
+  for (let step = 0; step < 80; step++) {
+    await page.keyboard.press('Tab');
+    await page.waitForTimeout(300);
+    const focused = await page.evaluate(() => {
+      const el = document.activeElement as HTMLElement | null;
+      if (!el || el === document.body || el.closest('.nidos-notice')) return null;
+      const r = el.getBoundingClientRect();
+      return { name: el.textContent?.trim().slice(0, 40) || el.tagName, top: r.top, bottom: r.bottom, left: r.left, right: r.right };
+    });
+    if (!focused) continue;
+    const sideways = focused.left < notice.x + notice.width && notice.x < focused.right;
+    if (sideways && focused.bottom > notice.y && focused.top < notice.y + notice.height) covered.push(focused.name);
+  }
+  expect(covered).toEqual([]);
+});
+
+test('preview: the no-cookies notice stays out of the admin preview', async ({ page }) => {
+  const { frame } = await framedHome(page);
+  await expect(frame.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(frame.getByRole('region', { name: 'Sīkdatnes' })).toBeHidden();
+});

@@ -1,6 +1,5 @@
 import { Section, Table, Mail } from './prose';
 
-// Latvian version of PrivacyEn.tsx. Keep the two in step.
 export const UPDATED_LV = '2026. gada 19. decembrī';
 
 export default function PrivacyLv() {
@@ -54,8 +53,8 @@ export default function PrivacyLv() {
           <strong className="font-medium text-ink">Jūsu pārlūkā:</strong> tikai divas atzīmes. Tajās nav personas datu,
           un tās netiek nekur sūtītas. Viena ir pārlūka sesijas krātuvē (sessionStorage), lai sākuma animācija vienā
           apmeklējumā rādītos tikai vienreiz; pārlūks to izdzēš, kad aizverat cilni. Otra ir pārlūka vietējā krātuvē
-          (localStorage) un atceras, ka paziņojumu &quot;Šī vietne neizmanto sīkdatnes&quot; esat aizvēris, lai tas vairs
-          nerādītos; to varat izdzēst pārlūka iestatījumos. Sīkdatnes vietne neizmanto.
+          (localStorage) un atceras, ka paziņojums „Šī vietne neizmanto sīkdatnes“ ir aizvērts, lai tas vairs nerādītos;
+          to varat izdzēst pārlūka iestatījumos. Sīkdatnes vietne neizmanto.
         </p>
         <p>
           <strong className="font-medium text-ink">Ko mēs nedarām:</strong> neizmantojam trešo pušu analītiku,
