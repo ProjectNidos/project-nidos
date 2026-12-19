@@ -11,6 +11,7 @@ import Beacon from '@/components/Beacon';
 import { securityEvent } from '@/lib/security';
 import PreviewBridge from '@/components/PreviewBridge';
 import { NidosSplash } from '@/components/nidos-splash';
+import CookieNotice from '@/components/CookieNotice';
 import '../globals.css';
 
 // Inter, as on dailradesdizains.lv. next/font serves it from this site, so no visitor request goes to Google.
@@ -49,6 +50,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
         <NidosSplash nonce={nonce} />
         <NextIntlClientProvider>
           {children}
+          <CookieNotice nonce={nonce} />
           <Beacon />
           <PreviewBridge />
         </NextIntlClientProvider>

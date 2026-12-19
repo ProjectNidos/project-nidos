@@ -182,3 +182,23 @@ test('preview: navigating inside the preview says ready again', async ({ page })
   await frame.getByRole('link', { name: /privātuma politika/i }).first().click();
   await again;
 });
+
+test('the no-cookies notice links the privacy policy and stays closed after OK, still without cookies', async ({ page, context }) => {
+  await page.goto('/');
+  const notice = page.getByRole('region', { name: 'Sīkdatnes' });
+  await expect(notice).toContainText('Šī vietne neizmanto sīkdatnes');
+  await expect(notice.getByRole('link', { name: 'Privātuma politika' })).toHaveAttribute('href', '/privatuma-politika');
+  await notice.getByRole('button', { name: 'Labi' }).click();
+  await expect(notice).toBeHidden();
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Sīkdatnes' })).toBeHidden();
+  expect(await context.cookies()).toEqual([]);
+});
+
+test('the no-cookies notice speaks English on the English site', async ({ page }) => {
+  await page.goto('/en');
+  const notice = page.getByRole('region', { name: 'Cookies' });
+  await expect(notice).toContainText('This site uses no cookies');
+  await expect(notice.getByRole('link', { name: 'Privacy policy' })).toHaveAttribute('href', '/en/privacy');
+});

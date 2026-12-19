@@ -86,5 +86,11 @@
     "title": "Page not found",
     "text": "This address does not exist or has changed.",
     "back": "Back to homepage"
+  },
+  "cookieNotice": {
+    "label": "Cookies",
+    "text": "This site uses no cookies and no third-party tracking.",
+    "privacy": "Privacy policy",
+    "ok": "OK"
   }
 }
