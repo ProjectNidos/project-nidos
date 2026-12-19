@@ -1,9 +1,6 @@
 import { Section, Table, Mail } from './prose';
 
-// Carried over from the previous site's policy (23 Sept 2026). Changed for the
-// new site: hosting and database now in the EU, cookieless visit statistics,
-// only a session-storage marker for the opening animation. Review before launch (README).
-export const UPDATED_EN = '17 November 2026';
+export const UPDATED_EN = '19 December 2026';
 
 export default function PrivacyEn() {
   return (
@@ -53,10 +50,12 @@ export default function PrivacyEn() {
           is not stored with it, so it cannot follow you from one day to the next.
         </p>
         <p>
-          <strong className="font-medium text-ink">In your browser:</strong> only one marker in the browser&apos;s session
-          storage (sessionStorage), so the opening animation shows once per visit. It holds no personal data, is never
-          sent anywhere, and the browser deletes it when you close the tab. The website sets no cookies, so there is no
-          cookie notice.
+          <strong className="font-medium text-ink">In your browser:</strong> only two markers. They hold no personal data
+          and are never sent anywhere. One is in the browser&apos;s session storage (sessionStorage), so the opening
+          animation shows once per visit; the browser deletes it when you close the tab. The other is in the
+          browser&apos;s local storage (localStorage) and remembers that you closed the &quot;This site uses no
+          cookies&quot; notice, so it does not show again; you can delete it in your browser settings. The website sets
+          no cookies.
         </p>
         <p>
           <strong className="font-medium text-ink">What we do not do:</strong> we use no third-party analytics, tracking

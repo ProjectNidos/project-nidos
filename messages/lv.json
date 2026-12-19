@@ -86,5 +86,11 @@
     "title": "Lapa nav atrasta",
     "text": "Šī adrese neeksistē vai ir mainīta.",
     "back": "Uz sākumu"
+  },
+  "cookieNotice": {
+    "label": "Sīkdatnes",
+    "text": "Šī vietne neizmanto sīkdatnes un trešo pušu izsekošanu.",
+    "privacy": "Privātuma politika",
+    "ok": "Labi"
   }
 }
