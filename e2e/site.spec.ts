@@ -196,6 +196,21 @@ test('the no-cookies notice links the privacy policy and stays closed after OK, 
   expect(await context.cookies()).toEqual([]);
 });
 
+test('the no-cookies notice still closes when the browser blocks storage', async ({ page }) => {
+  await page.addInitScript(() => {
+    Storage.prototype.getItem = () => {
+      throw new DOMException('blocked', 'SecurityError');
+    };
+    Storage.prototype.setItem = () => {
+      throw new DOMException('blocked', 'SecurityError');
+    };
+  });
+  await page.goto('/');
+  const notice = page.getByRole('region', { name: 'Sīkdatnes' });
+  await notice.getByRole('button', { name: 'Labi' }).click();
+  await expect(notice).toBeHidden();
+});
+
 test('the no-cookies notice speaks English on the English site', async ({ page }) => {
   await page.goto('/en');
   const notice = page.getByRole('region', { name: 'Cookies' });
